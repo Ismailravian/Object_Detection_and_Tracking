@@ -1,0 +1,29 @@
+# Real-Time Object Detection & Tracking Configuration
+
+# Video Input
+video_source: 0  # 0 for webcam, "path/to/video.mp4" for file
+
+# Object Detection (YOLOv8)
+model_weights: "yolov8n.pt"  # nano model for speed
+conf_threshold: 0.5
+iou_threshold: 0.45
+classes: [0, 2, 3, 5, 7]  # person, car, motorcycle, bus, truck (COCO indices)
+
+# Tracking (DeepSORT)
+max_age: 30       # Frames to keep track if no detection
+n_init: 3         # Frames to confirm a track
+nms_max_overlap: 1.0  # NMS max overlap for DeepSORT internals
+
+# Visualization
+display_resolution: [1280, 720]
+show_fps: true
+trail_length: 20  # Number of past centroids to draw for trajectory
+show_conf: true
+show_ids: true
+
+# Save Video & Data
+save_output: false
+output_path: "realtime_tracker/output/tracked_output.mp4"
+
+log_data: true
+log_path: "realtime_tracker/output/tracking_log.csv"
